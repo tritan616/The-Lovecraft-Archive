@@ -1,0 +1,32 @@
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Ebooks
+*.epub
+*.EPUB
+
+# Resumos
+/Delphi Complete Works*.md
+/Lord of a Visible World*.md
+/Selected Letters*.md
+
+# Scripts privados
+/scripts/
+
+
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Ambiente
+.env
+.env.*
+!.env.example
+item_tag_assignments.json
+letter*.json
+
