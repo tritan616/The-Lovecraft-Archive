@@ -1,78 +1,83 @@
 # The Lovecraft Archive
 
-A local literary and historical archive for H. P. Lovecraft source material.
+A local literary and historical archive of H. P. Lovecraft's works and letters, stored in a single SQLite database with cross-references between letters, works, people and themes.
 
-## Database
+## Folders
 
-- SQLite database: `database/lovecraft.db`
-- Schema: `database/schema.sql`
-- Importer: `scripts/import_complete_works.py`
-- Researched work dates and provenance: `database/work_metadata_overrides.json` (applied by the importer)
-- Recovered Selected Letters I dates and provenance: `database/letter_metadata_overrides.json` (applied by the importer)
-- Inferred English subjects for Selected Letters I, generated from full letter texts: `database/letter_subject_overrides.json` (applied by the importer)
-- Explicit title references between letters and literary works: `database/letter_work_links.json` (applied by the importer)
-- Shared thematic tag vocabulary and one-target assignments for works, letters, and media: `database/item_tag_assignments.json` (applied by the importer)
+| Path | Contents |
+| --- | --- |
+| `database/lovecraft.db` | The archive itself |
+| `database/schema.sql` | Table definitions |
+| `database/media/` | Images referenced by the database |
+| `docs/letters_inventory.md` | Letters by number, with recipient, date and location in the source book |
+| `docs/inventory_by_recipient.md` | The same letters grouped by recipient |
 
-The database contains 172 works from the supplied *Delphi Complete Works of H. P. Lovecraft (Illustrated)* EPUB: 100 stories, 55 poems, 10 essays, and 7 memoirs. The repeated appearance of *The History of the Necronomicon* is one work record. The dated “News Notes” selection remains together in its original work record, including the paragraph about *Home Brew* and all date headings. Those 12 publication dates are indexed in `work_publications` without splitting the text. Editorial introductions, contents lists, and image captions are not stored as literary works. Writing dates, first-publication details, and EPUB positions are stored separately in `works.written_date`, `works.first_publication`, and `works.source_location`; `works.notes` is reserved for actual notes. Missing dates remain `NULL`. Authors and co-authors are identified in `persons` and connected to works through `work_authors`; explicit Lovecraft co-author bylines are removed from `content`.
+The source books and the import scripts are not included in this repository.
 
-The database contains 178 letters from *Selected Letters I* plus 2 letter excerpts appended to *The History of the Necronomicon*. Sender, recipient, date, source, page, and letter text are in `letters`; recipients are linked to `persons` through `recipient_id` and `letter_recipients` so multi-recipient letters can be represented. The Lovecraft portrait from *Selected Letters I* is linked to its first letter. The media catalog contains 21 retained assets and their EPUB placements in `media` and `media_occurrences`. Edition covers, publisher ads for unrelated authors, and decorative separators are excluded. Retained files are extracted under `database/media/`; their paths are recorded in `media`.
+## Contents
 
-The importer uses only the Python standard library. To create the database from a clean checkout:
+| Source | Letters | Numbers |
+| --- | --- | --- |
+| *Selected Letters I* (1911–1924) | 178 | 1–178 |
+| *Selected Letters II* (1925–1929) | 181 | 179–359 |
+| *Selected Letters III* (1929–1931) | 157 | 360–516 |
+| *Selected Letters IV* (1932–1934) | 194 | 517–710 |
+| *Selected Letters V* (1934–1937) | 220 | 711–930 |
+| **Total** | **930** | |
 
-```powershell
-python scripts/import_complete_works.py
+The database also holds 172 works from *Delphi Complete Works of H. P. Lovecraft (Illustrated)*: 100 stories, 55 poems, 10 essays and 7 memoirs.
+
+## Tables
+
+| Table | What it holds |
+| --- | --- |
+| `letters` | Full text, date, subject, summary, page and notes of each letter |
+| `works` | Full text, dates and type of each work |
+| `persons` | Correspondents, authors and co-authors |
+| `letter_recipients` | Who each letter was sent to |
+| `letter_works` | Works mentioned in each letter; `notes` quotes the phrase that supports the link |
+| `tags`, `item_tags` | 61 themes assigned to letters, works and images |
+| `work_authors`, `work_publications` | Authorship and publication dates |
+| `media`, `media_occurrences` | Images and where they appear in the books |
+| `sources` | The books the texts come from |
+
+## Example queries
+
+Letters on a theme:
+
+```sql
+SELECT l.letter_number, l.date_raw, l.subject
+FROM tags t
+JOIN item_tags i ON i.tag_id = t.id
+JOIN letters l ON l.id = i.letter_id
+WHERE t.name = 'politics';
 ```
 
-To intentionally rebuild an existing database, pass `--replace`. This deletes and recreates `database/lovecraft.db` from the SQL schema and supplied EPUB.
+Letters that mention a story:
 
-## Selected Letters II Import (additive mode)
-
-On 2026-12-26, Selected Letters II (179-359, 181 letters) was imported aditively into `database/lovecraft.db` without `--replace`, preserving all SL I/works/media/schema data.
-
-**Command used:**
+```sql
+SELECT l.letter_number, l.date_raw, lw.notes
+FROM works w
+JOIN letter_works lw ON lw.work_id = w.id
+JOIN letters l ON l.id = lw.letter_id
+WHERE w.title = 'The Call of Cthulhu';
 ```
-python scripts/import_complete_works.py --import-selected-letters-ii
+
+Letters to one person:
+
+```sql
+SELECT l.letter_number, l.date_raw, l.subject
+FROM persons p
+JOIN letter_recipients r ON r.person_id = p.id
+JOIN letters l ON l.id = r.letter_id
+WHERE p.name = 'Clark Ashton Smith';
 ```
 
-**Decisions:**
-- **Additive only**: `--replace` was never used; the import adds SL II as a third source without modifying existing data.
-- **Backup verified**: `database/lovecraft.db.pre-sl2-20261226T014837Z.db` created with SHA-256 `0359484de7dd4385cb3e1fdf032962bd159db7a33bbc3b9d508f44fa30a49b4b`; integrity, counts, SL I snapshot, works, media, and schema all verified unchanged against the backup before import.
-- **Rollback**: If needed, restore from the backup and rerun preflight; `--replace` remains unused.
+## About the data
 
-**Final database state:**
-| Metric | Value |
-|--------|-------|
-| sources | 3 |
-| works | 172 (unchanged) |
-| letters | 359 |
-| media | 21 (unchanged) |
-| persons | 46 (34 + 12 new) |
-| letter_recipients | 354 (178 SL I + 176 SL II) |
-| letter_works | 47 (unchanged) |
-
-**SL II details:**
-- 181 letters, numbers 179–359 contiguous and unique
-- 181/181 pages populated, 181/181 date_raw populated
-- 5 NULL recipients (189, 191, 198, 201, 208) with documented justification
-- 176 recipient links; 12 August Derleth letters (229, 240, 250, 253, 254, 255, 256, 261, 266, 309, 334, 359)
-- Date classification: 23 month-only, 4 ranges ([194 Sep 12–13, 198 Oct 24–27, 201 Dec 22–23, 345 Feb 25–mar 1 1929]); 250 = "Early December 1926", 309 = "Early December 1927"
-- 12 short letters (<500 chars): 194/393, 195/392, 206/487, 247/356, 251/273, 263/358, 264/419, 272/428, 280/313, 294/431, 318/317, 323/405
-- All 181 contents match EPUB normalization; no truncations
-- Source: Arkham House 1968, editor H. P. Lovecraft, EPUB `Selected Letters II_ 1925-1929 - H. P. Lovecraft.epub` (hash `856c703f6437e23256605b14306d39fe...`)
-- Necronomicon work preserved: 6445 chars, hash `1ebd1185be754bdffd8adb8a4892db388fe5bd72cf89f0f366252bc4de45b511`, two excerpt markers
-
-**SL I/works/media/schema unchanged:**
-- SL I: 178 letters, 178 recipient links, 0 pages populated, 178/178 date_raw non-null
-- Works: 172, digests match backup
-- Media: 21, digests match backup
-- Schema: no new indexes, tables, or columns; `schema.sql` unchanged
-- No letters in unexpected sources (source_id restricted to 1–3)
-- JSON overrides (metadata, subjects, work links, letter tags) unchanged; `source_title` keys removed where present
-
-**Preflight**: read-only; 0 blockers, 11 infos (23 month-only/4 ranges, 22 recipient presentation differences, etc.); exits 0.
-
-**Verification**: 39/39 post-import validation checks passed (counts, integrity, FK, SL I snapshot, SL II metadata/constraints, EPUB hashes, Necronomicon, spot checks, JSON overrides, backup hash).
-
-## Source files
-
-The root directory contains the supplied EPUB editions and Markdown inventories. `letters_inventory.md` consolidates correspondence references. `inventory_by_recipient.md` provides the recipient, date, EPUB location, and duplicate-status index.
+- **Spelling:** Lovecraft's archaic spellings, dialect and jokes are kept. Only clear typing or printing errors were corrected.
+- **Dates:** `date_raw` normally keeps the date as printed. Where the evidence points to another date, `notes` explains it.
+- **Summaries:** `summary` holds the book's own summary of the letter. *Selected Letters III* has none, so it is empty for those 157 letters.
+- **Subjects:** `subject` is a short description, not part of the original letter.
+- **Tags:** assigned by keyword rules, mostly from the subject and summary. They are a guide to the letters, not a complete index.
+- **Work links:** a letter is linked only when it, or the book's summary, names the work.

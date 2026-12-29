@@ -66,7 +66,8 @@ CREATE TABLE letters (
     sender_id     INTEGER REFERENCES persons(id) ON DELETE SET NULL,
     recipient_id  INTEGER REFERENCES persons(id) ON DELETE SET NULL,
     date_raw      TEXT,
-    subject       TEXT,
+    subject       TEXT, -- Short topic of the letter
+    summary       TEXT, -- Editors' summary from the volume's contents page (Selected Letters III has none)
     source_id     INTEGER REFERENCES sources(id) ON DELETE SET NULL,
     page          TEXT, -- Printed/page number, only when the source provides one
     source_location TEXT, -- EPUB path or other location within the source

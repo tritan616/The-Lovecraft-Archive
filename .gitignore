@@ -1,32 +1,33 @@
-# Variáveis de ambiente e credenciais
+# Tudo que fica so no computador: EPUBs, PDFs, backups, scripts, listas JSON, capa
+/privado/
+
+# Seguranca extra: mesmo fora de privado/, estes nunca sobem
 .env
 .env.*
-!.env.example
-
-# Ebooks
 *.epub
 *.EPUB
+*.pdf
+*.PDF
+Cover_Alan.*
+/database/*.json
 
-# Resumos
-/Delphi Complete Works*.md
-/Lord of a Visible World*.md
-/Selected Letters*.md
+# Bancos: so o database/lovecraft.db atual vai para o GitHub
+*.db
+*.db.*
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+!/database/lovecraft.db
 
-# Scripts privados
-/scripts/
-
-
-
-# Python
+# Sobras de ferramentas
 __pycache__/
 *.pyc
 venv/
 .venv/
-
-# Ambiente
-.env
-.env.*
-!.env.example
-item_tag_assignments.json
-letter*.json
-
+*.bak
+*.bak-*
+*.log
+.kilo/
+.vscode/
