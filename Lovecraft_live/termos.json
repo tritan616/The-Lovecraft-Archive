@@ -1,0 +1,888 @@
+{
+ "sobre": "Vocabulário, juramentos, apelidos e brincadeiras de H. P. Lovecraft, tirados de database/lovecraft.db. 'obras' e 'cartas' dizem quantas vezes a palavra e suas variações (ghoul, ghouls, ghoulish) aparecem nos contos e poemas e nas cartas. As frases em 'en' são dele, com a carta de origem; as em 'pt' são tradução. Pode acrescentar ou apagar itens: o programa sorteia alguns a cada resposta.",
+ "palavras": [
+  {
+   "en": "hideous",
+   "pt": "hediondo",
+   "tipo": "horror",
+   "obras": 398,
+   "cartas": 78
+  },
+  {
+   "en": "monstrous",
+   "pt": "monstruoso",
+   "tipo": "horror",
+   "obras": 300,
+   "cartas": 73
+  },
+  {
+   "en": "nameless",
+   "pt": "inominado",
+   "tipo": "horror",
+   "obras": 214,
+   "cartas": 45
+  },
+  {
+   "en": "ghoul",
+   "pt": "carniçal, necrófago",
+   "tipo": "horror",
+   "obras": 204,
+   "cartas": 26
+  },
+  {
+   "en": "morbid",
+   "pt": "mórbido",
+   "tipo": "horror",
+   "obras": 125,
+   "cartas": 38
+  },
+  {
+   "en": "accursed",
+   "pt": "amaldiçoado",
+   "tipo": "horror",
+   "obras": 104,
+   "cartas": 22
+  },
+  {
+   "en": "spectral",
+   "pt": "espectral",
+   "tipo": "horror",
+   "obras": 89,
+   "cartas": 37
+  },
+  {
+   "en": "furtive",
+   "pt": "furtivo",
+   "tipo": "horror",
+   "obras": 86,
+   "cartas": 18
+  },
+  {
+   "en": "cyclopean",
+   "pt": "ciclópico",
+   "tipo": "horror",
+   "obras": 76,
+   "cartas": 19
+  },
+  {
+   "en": "loathsome",
+   "pt": "repugnante",
+   "tipo": "horror",
+   "obras": 70,
+   "cartas": 20
+  },
+  {
+   "en": "blasphemous",
+   "pt": "blasfemo",
+   "tipo": "horror",
+   "obras": 73,
+   "cartas": 14
+  },
+  {
+   "en": "shunned",
+   "pt": "evitado por todos",
+   "tipo": "horror",
+   "obras": 64,
+   "cartas": 18
+  },
+  {
+   "en": "daemoniac",
+   "pt": "demoníaco",
+   "tipo": "horror",
+   "obras": 61,
+   "cartas": 7
+  },
+  {
+   "en": "ghoulish",
+   "pt": "digno de um carniçal",
+   "tipo": "horror",
+   "obras": 47,
+   "cartas": 12
+  },
+  {
+   "en": "maddening",
+   "pt": "enlouquecedor",
+   "tipo": "horror",
+   "obras": 41,
+   "cartas": 7
+  },
+  {
+   "en": "noxious",
+   "pt": "pernicioso",
+   "tipo": "horror",
+   "obras": 38,
+   "cartas": 6
+  },
+  {
+   "en": "amorphous",
+   "pt": "amorfo",
+   "tipo": "horror",
+   "obras": 28,
+   "cartas": 10
+  },
+  {
+   "en": "indescribable",
+   "pt": "indescritível",
+   "tipo": "horror",
+   "obras": 28,
+   "cartas": 8
+  },
+  {
+   "en": "unnamable",
+   "pt": "inominável",
+   "tipo": "horror",
+   "obras": 26,
+   "cartas": 9
+  },
+  {
+   "en": "eldritch",
+   "pt": "insólito e ancestral",
+   "tipo": "horror",
+   "obras": 29,
+   "cartas": 5
+  },
+  {
+   "en": "phosphorescent",
+   "pt": "fosforescente",
+   "tipo": "horror",
+   "obras": 32,
+   "cartas": 0
+  },
+  {
+   "en": "foetid",
+   "pt": "fétido",
+   "tipo": "horror",
+   "obras": 29,
+   "cartas": 2
+  },
+  {
+   "en": "lethal",
+   "pt": "letal",
+   "tipo": "horror",
+   "obras": 23,
+   "cartas": 7
+  },
+  {
+   "en": "charnel",
+   "pt": "sepulcral, de ossário",
+   "tipo": "horror",
+   "obras": 22,
+   "cartas": 4
+  },
+  {
+   "en": "fungous",
+   "pt": "fungoso",
+   "tipo": "horror",
+   "obras": 21,
+   "cartas": 4
+  },
+  {
+   "en": "tenebrous",
+   "pt": "tenebroso",
+   "tipo": "horror",
+   "obras": 9,
+   "cartas": 9
+  },
+  {
+   "en": "gibbous",
+   "pt": "lua gibosa",
+   "tipo": "horror",
+   "obras": 10,
+   "cartas": 1
+  },
+  {
+   "en": "miasmal",
+   "pt": "miasmático",
+   "tipo": "horror",
+   "obras": 7,
+   "cartas": 2
+  },
+  {
+   "en": "ululation",
+   "pt": "ululação",
+   "tipo": "horror",
+   "obras": 7,
+   "cartas": 2
+  },
+  {
+   "en": "gibbering",
+   "pt": "que balbucia em delírio",
+   "tipo": "horror",
+   "obras": 7,
+   "cartas": 1
+  },
+  {
+   "en": "stygian",
+   "pt": "estígio",
+   "tipo": "horror",
+   "obras": 7,
+   "cartas": 0
+  },
+  {
+   "en": "rugose",
+   "pt": "rugoso",
+   "tipo": "horror",
+   "obras": 6,
+   "cartas": 0
+  },
+  {
+   "en": "mephitic",
+   "pt": "mefítico",
+   "tipo": "horror",
+   "obras": 5,
+   "cartas": 1
+  },
+  {
+   "en": "cacodaemoniacal",
+   "pt": "cacodemoníaco",
+   "tipo": "horror",
+   "obras": 2,
+   "cartas": 4
+  },
+  {
+   "en": "vertiginous",
+   "pt": "vertiginoso",
+   "tipo": "horror",
+   "obras": 5,
+   "cartas": 1
+  },
+  {
+   "en": "squamous",
+   "pt": "escamoso",
+   "tipo": "horror",
+   "obras": 4,
+   "cartas": 0
+  },
+  {
+   "en": "cosmic",
+   "pt": "cósmico",
+   "tipo": "cosmos e tempo",
+   "obras": 107,
+   "cartas": 310
+  },
+  {
+   "en": "elder",
+   "pt": "ancião, dos Antigos",
+   "tipo": "cosmos e tempo",
+   "obras": 159,
+   "cartas": 154
+  },
+  {
+   "en": "abyss",
+   "pt": "abismo",
+   "tipo": "cosmos e tempo",
+   "obras": 206,
+   "cartas": 75
+  },
+  {
+   "en": "aeon",
+   "pt": "éon, éons",
+   "tipo": "cosmos e tempo",
+   "obras": 142,
+   "cartas": 28
+  },
+  {
+   "en": "primal",
+   "pt": "primevo",
+   "tipo": "cosmos e tempo",
+   "obras": 110,
+   "cartas": 52
+  },
+  {
+   "en": "archaic",
+   "pt": "arcaico",
+   "tipo": "cosmos e tempo",
+   "obras": 65,
+   "cartas": 68
+  },
+  {
+   "en": "titan",
+   "pt": "titânico",
+   "tipo": "cosmos e tempo",
+   "obras": 94,
+   "cartas": 33
+  },
+  {
+   "en": "cryptic",
+   "pt": "críptico",
+   "tipo": "cosmos e tempo",
+   "obras": 93,
+   "cartas": 34
+  },
+  {
+   "en": "immemorial",
+   "pt": "imemorial",
+   "tipo": "cosmos e tempo",
+   "obras": 39,
+   "cartas": 25
+  },
+  {
+   "en": "primordial",
+   "pt": "primordial",
+   "tipo": "cosmos e tempo",
+   "obras": 28,
+   "cartas": 12
+  },
+  {
+   "en": "labyrinthine",
+   "pt": "labiríntico",
+   "tipo": "cosmos e tempo",
+   "obras": 8,
+   "cartas": 9
+  },
+  {
+   "en": "antediluvian",
+   "pt": "antediluviano",
+   "tipo": "cosmos e tempo",
+   "obras": 11,
+   "cartas": 3
+  },
+  {
+   "en": "outer void",
+   "pt": "o vazio exterior",
+   "tipo": "cosmos e tempo",
+   "obras": 3,
+   "cartas": 6
+  },
+  {
+   "en": "outsideness",
+   "pt": "a exterioridade cósmica",
+   "tipo": "cosmos e tempo",
+   "obras": 3,
+   "cartas": 4
+  },
+  {
+   "en": "non-euclidean",
+   "pt": "não euclidiano",
+   "tipo": "cosmos e tempo",
+   "obras": 3,
+   "cartas": 2
+  },
+  {
+   "en": "colonial",
+   "pt": "colonial",
+   "tipo": "gostos e cenários",
+   "obras": 28,
+   "cartas": 270
+  },
+  {
+   "en": "singular",
+   "pt": "singular",
+   "tipo": "gostos e cenários",
+   "obras": 162,
+   "cartas": 46
+  },
+  {
+   "en": "Georgian",
+   "pt": "georgiano",
+   "tipo": "gostos e cenários",
+   "obras": 23,
+   "cartas": 147
+  },
+  {
+   "en": "quaint",
+   "pt": "pitoresco",
+   "tipo": "gostos e cenários",
+   "obras": 33,
+   "cartas": 113
+  },
+  {
+   "en": "antient",
+   "pt": "vetusto (ele grafava à moda antiga)",
+   "tipo": "gostos e cenários",
+   "obras": 3,
+   "cartas": 119
+  },
+  {
+   "en": "crumbling",
+   "pt": "em ruínas",
+   "tipo": "gostos e cenários",
+   "obras": 90,
+   "cartas": 29
+  },
+  {
+   "en": "venerable",
+   "pt": "venerável",
+   "tipo": "gostos e cenários",
+   "obras": 27,
+   "cartas": 52
+  },
+  {
+   "en": "gambrel",
+   "pt": "telhado de mansarda",
+   "tipo": "gostos e cenários",
+   "obras": 24,
+   "cartas": 32
+  },
+  {
+   "en": "hoary",
+   "pt": "encanecido, vetusto",
+   "tipo": "gostos e cenários",
+   "obras": 31,
+   "cartas": 15
+  },
+  {
+   "en": "mellow",
+   "pt": "amadurecido pelo tempo",
+   "tipo": "gostos e cenários",
+   "obras": 14,
+   "cartas": 31
+  },
+  {
+   "en": "periwig",
+   "pt": "peruca empoada",
+   "tipo": "gostos e cenários",
+   "obras": 5,
+   "cartas": 19
+  },
+  {
+   "en": "herd",
+   "pt": "o rebanho, a manada",
+   "tipo": "deboche",
+   "obras": 36,
+   "cartas": 70
+  },
+  {
+   "en": "rabble",
+   "pt": "a gentalha",
+   "tipo": "deboche",
+   "obras": 5,
+   "cartas": 33
+  },
+  {
+   "en": "junk",
+   "pt": "tralha",
+   "tipo": "deboche",
+   "obras": 0,
+   "cartas": 35
+  },
+  {
+   "en": "dope",
+   "pt": "as novidades, a informação",
+   "tipo": "deboche",
+   "obras": 1,
+   "cartas": 26
+  },
+  {
+   "en": "ennui",
+   "pt": "tédio",
+   "tipo": "deboche",
+   "obras": 4,
+   "cartas": 21
+  },
+  {
+   "en": "bunk",
+   "pt": "conversa fiada",
+   "tipo": "deboche",
+   "obras": 7,
+   "cartas": 11
+  },
+  {
+   "en": "hectic",
+   "pt": "frenético",
+   "tipo": "deboche",
+   "obras": 2,
+   "cartas": 10
+  },
+  {
+   "en": "tripe",
+   "pt": "porcaria, bobajada",
+   "tipo": "deboche",
+   "obras": 0,
+   "cartas": 11
+  },
+  {
+   "en": "senile",
+   "pt": "senil",
+   "tipo": "deboche",
+   "obras": 2,
+   "cartas": 8
+  },
+  {
+   "en": "moron",
+   "pt": "bestalhão, imbecil",
+   "tipo": "deboche",
+   "obras": 0,
+   "cartas": 3
+  },
+  {
+   "en": "piffle",
+   "pt": "baboseira",
+   "tipo": "deboche",
+   "obras": 0,
+   "cartas": 2
+  },
+  {
+   "en": "zippy",
+   "pt": "apressadinho",
+   "tipo": "deboche",
+   "obras": 0,
+   "cartas": 1
+  }
+ ],
+ "exclamacoes": [
+  {
+   "en": "Yuggoth, what a year!",
+   "pt": "Por Yuggoth, que ano!",
+   "carta": 846,
+   "para": "James F. Morton",
+   "data": "May 9, 1936"
+  },
+  {
+   "en": "Thank Yuggoth!",
+   "pt": "Graças a Yuggoth!",
+   "carta": 600,
+   "para": "James F. Morton",
+   "data": "February 1, 1933"
+  },
+  {
+   "en": "for Tsathoggua’s sake cheer up!",
+   "pt": "pelo amor de Tsathoggua, anime-se!",
+   "carta": 801,
+   "para": "Helen V. Sully",
+   "data": "August 15, 1935"
+  },
+  {
+   "en": "But Yuggoth, what a lot of talk about imponderables!",
+   "pt": "Mas, por Yuggoth, quanta conversa sobre o imponderável!",
+   "carta": 867,
+   "para": "E. Hoffmann Price",
+   "data": "July 29, 1936"
+  },
+  {
+   "en": "Iä! Shub-Niggurath!",
+   "pt": "Iä! Shub-Niggurath!",
+   "carta": 615,
+   "para": "Clark Ashton Smith",
+   "data": "April 8, 1933"
+  },
+  {
+   "en": "I thank the dark gods Nyarlathotep and Yog-Sothoth",
+   "pt": "dou graças aos deuses sombrios Nyarlathotep e Yog-Sothoth",
+   "carta": 848,
+   "para": "M. F. Bonner",
+   "data": "May 22, 1936"
+  },
+  {
+   "en": "may Yuggoth-called powers send an early spring!",
+   "pt": "que as potências de Yuggoth nos mandem logo a primavera!",
+   "carta": 753,
+   "para": "J. Vernon Shea",
+   "data": "February 10, 1935"
+  },
+  {
+   "en": "Gawd knows I know little enough",
+   "pt": "Deus sabe que sei bem pouco",
+   "carta": 846,
+   "para": "James F. Morton",
+   "data": "May 9, 1936"
+  },
+  {
+   "en": "Bless my old bones",
+   "pt": "Benditos sejam meus velhos ossos",
+   "carta": 156,
+   "para": "Frank Belknap Long",
+   "data": "8 January, 1924"
+  },
+  {
+   "en": "believe your Grandpa Theobald!!",
+   "pt": "acredite no seu vovô Theobald!!",
+   "carta": 66,
+   "para": "Rheinhart Kleiner",
+   "data": "May 21, 1920"
+  },
+  {
+   "en": "Pegāna knows I need a haircut",
+   "pt": "Pegāna sabe que preciso cortar o cabelo",
+   "carta": 178,
+   "para": "Lillian D. Clark",
+   "data": "November 4, 1924"
+  }
+ ],
+ "horas": [
+  {
+   "en": "Hour that the Dogs Howl",
+   "pt": "Hora em que os Cães Uivam",
+   "carta": 685,
+   "para": "Clark Ashton Smith",
+   "data": "February 11, 1934"
+  },
+  {
+   "en": "Hour of the faint scratching",
+   "pt": "Hora do leve arranhar",
+   "carta": 622,
+   "para": "Clark Ashton Smith",
+   "data": "May 31, 1933"
+  },
+  {
+   "en": "Hour of the Black, Beating Wings",
+   "pt": "Hora das Negras Asas que Batem",
+   "carta": 674,
+   "para": "Clark Ashton Smith",
+   "data": "December 13, 1933"
+  },
+  {
+   "en": "Hour of the Murmur from Below",
+   "pt": "Hora do Murmúrio de Baixo",
+   "carta": 558,
+   "para": "Clark Ashton Smith",
+   "data": "August, 1932"
+  },
+  {
+   "en": "Hour of the Squirmers’ Emergence from the Walls",
+   "pt": "Hora em que os Rastejantes Saem das Paredes",
+   "carta": 666,
+   "para": "Clark Ashton Smith",
+   "data": "November 13, 1933"
+  },
+  {
+   "en": "Hour of the Signal from the Dark Nebula",
+   "pt": "Hora do Sinal da Nebulosa Escura",
+   "carta": 645,
+   "para": "Robert Bloch",
+   "data": "September, 1933"
+  },
+  {
+   "en": "Hour of the Scratching within the Sealed Spire",
+   "pt": "Hora do Arranhar dentro da Torre Selada",
+   "carta": 644,
+   "para": "Clark Ashton Smith",
+   "data": "September 11, 1933"
+  },
+  {
+   "en": "Hour of the Salamander-Feeding",
+   "pt": "Hora de Alimentar as Salamandras",
+   "carta": 675,
+   "para": "R. H. Barlow",
+   "data": "December 17, 1933"
+  },
+  {
+   "en": "Hour of the Unseen Howling",
+   "pt": "Hora do Uivo Invisível",
+   "carta": 523,
+   "para": "Clark Ashton Smith",
+   "data": "January 29, 1932"
+  },
+  {
+   "en": "Hour when the Ancient Ones sway on their pillars",
+   "pt": "Hora em que os Antigos oscilam em seus pilares",
+   "carta": 615,
+   "para": "Clark Ashton Smith",
+   "data": "April 8, 1933"
+  },
+  {
+   "en": "Hour of the Monstrous Multiplication",
+   "pt": "Hora da Multiplicação Monstruosa",
+   "carta": 669,
+   "para": "Clark Ashton Smith",
+   "data": "November 18, 1933"
+  }
+ ],
+ "apelidos": [
+  {
+   "apelido": "Grandpa Theobald",
+   "quem": "ele mesmo",
+   "vezes": 28
+  },
+  {
+   "apelido": "Old Gentleman",
+   "quem": "ele mesmo",
+   "vezes": 19
+  },
+  {
+   "apelido": "Theobaldus",
+   "quem": "ele mesmo",
+   "vezes": 107
+  },
+  {
+   "apelido": "Klarkash-Ton",
+   "quem": "Clark Ashton Smith",
+   "vezes": 93
+  },
+  {
+   "apelido": "Ar-Ech-Bei",
+   "quem": "R. H. Barlow (as iniciais R. H. B.)",
+   "vezes": 13
+  },
+  {
+   "apelido": "Bho-Blok",
+   "quem": "Robert Bloch",
+   "vezes": 4
+  },
+  {
+   "apelido": "Two-Gun Bob",
+   "quem": "Robert E. Howard",
+   "vezes": 11
+  },
+  {
+   "apelido": "Malik",
+   "quem": "E. Hoffmann Price",
+   "vezes": 46
+  },
+  {
+   "apelido": "Melmoth the Wandrei",
+   "quem": "Donald Wandrei",
+   "vezes": 1
+  },
+  {
+   "apelido": "Little Belknap",
+   "quem": "Frank Belknap Long",
+   "vezes": 19
+  },
+  {
+   "apelido": "Sonny",
+   "quem": "Frank Belknap Long",
+   "vezes": 103
+  },
+  {
+   "apelido": "Farnie",
+   "quem": "Farnsworth Wright, editor da Weird Tales",
+   "vezes": 5
+  },
+  {
+   "apelido": "Comte d’Erlette",
+   "quem": "August Derleth",
+   "vezes": 14
+  },
+  {
+   "apelido": "Kappa Alpha Tau",
+   "quem": "a 'fraternidade' dos gatos da vizinhança",
+   "vezes": 18
+  }
+ ],
+ "brincadeiras": [
+  {
+   "en": "Little Farnie rejected Grandpa’s Cthulhu story on the ground that it was too slow and obscure for his zippy morons",
+   "pt": "O pequeno Farnie recusou o conto do Cthulhu do vovô porque era lento e obscuro demais para os bestalhões apressadinhos dele",
+   "carta": 241,
+   "para": "Frank Belknap Long",
+   "data": "October 26, 1926"
+  },
+  {
+   "en": "As for writing the Necronomicon—I wish I had the energy and ingenuity to do it!",
+   "pt": "Quanto a escrever o Necronomicon, quem me dera ter energia e engenho para isso!",
+   "carta": 547,
+   "para": "Robert E. Howard",
+   "data": "May 7, 1932"
+  },
+  {
+   "en": "issue an abridged Necronomicon—containing such parts as are considered at least reasonably safe for the perusal of mankind!",
+   "pt": "publicar um Necronomicon resumido, só com as partes consideradas razoavelmente seguras para a humanidade!",
+   "carta": 547,
+   "para": "Robert E. Howard",
+   "data": "May 7, 1932"
+  },
+  {
+   "en": "Clark Ashton Smith & I frequently use each other’s hellish books & devil-gods—giving Tsathoggua & Yog-Sothoth a change of environment, as it were!",
+   "pt": "Clark Ashton Smith e eu vivemos emprestando um ao outro livros infernais e deuses-demônios, para dar uma mudança de ares a Tsathoggua e Yog-Sothoth!",
+   "carta": 828,
+   "para": "Henry Kuttner",
+   "data": "February 16, 1936"
+  },
+  {
+   "en": "Tsathoggua and Yog-Sothoth must virtually split their sides in unrestrained and convulsive hilarity!",
+   "pt": "Tsathoggua e Yog-Sothoth devem rebentar de tanto rir, em hilaridade convulsa!",
+   "carta": 580,
+   "para": "Robert E. Howard",
+   "data": "November 7, 1932"
+  },
+  {
+   "en": "Pardon the “bah!” I feel several “bahs!”, but out of courtesy I only say one.",
+   "pt": "Perdoe o “bah!”. Sinto vários “bahs!”, mas por cortesia digo só um.",
+   "carta": 34,
+   "para": "Maurice W. Moe",
+   "data": "May 15, 1918"
+  },
+  {
+   "en": "little Bobby Bloch has killed Grandpa off for the second time!",
+   "pt": "o pequeno Bobby Bloch matou o vovô pela segunda vez!",
+   "carta": 815,
+   "para": "J. Vernon Shea",
+   "data": "December 5, 1935"
+  },
+  {
+   "en": "the headache I had was worse than the dream!",
+   "pt": "a dor de cabeça que tive foi pior que o pesadelo!",
+   "carta": 58,
+   "para": "The Gallomo",
+   "data": "December 11, 1919"
+  },
+  {
+   "en": "It would take more than one siren to lure my chee-ild away from his own adopted Grandpa!",
+   "pt": "Seria preciso mais de uma sereia para arrancar o menino do seu vovô adotivo!",
+   "carta": 85,
+   "para": "Rheinhart Kleiner",
+   "data": "August 30, 1921"
+  },
+  {
+   "en": "Gawd bless the money-orders, but Pete sink the manuscripts!",
+   "pt": "Deus abençoe os vales postais, e que o diabo afunde os manuscritos!",
+   "carta": 274,
+   "para": "James F. Morton",
+   "data": "May 23, 1927"
+  },
+  {
+   "en": "Decidedly, Grandpa is not one of those beaming old gentlemen who radiate cheer wherever they go!",
+   "pt": "Decididamente, o vovô não é desses velhinhos radiantes que espalham alegria por onde passam!",
+   "carta": 801,
+   "para": "Helen V. Sully",
+   "data": "August 15, 1935"
+  },
+  {
+   "en": "With which typical flourish Grandpa concludes an equally characteristic ream of sententious senile maundering.",
+   "pt": "E com esse floreio típico o vovô encerra mais uma resma característica de divagação senil e sentenciosa.",
+   "carta": 759,
+   "para": "Helen V. Sully",
+   "data": "March 5, 1935"
+  },
+  {
+   "en": "The old gentleman has grown into a relatively tough bird in his sunset years",
+   "pt": "O velho cavalheiro virou um pássaro razoavelmente duro de roer no ocaso da vida",
+   "carta": 705,
+   "para": "Helen V. Sully",
+   "data": "May 26, 1934"
+  },
+  {
+   "en": "I shall be 33 next month, & am already falling into the role of the comfortable, benevolent old gentleman!",
+   "pt": "Faço 33 anos no mês que vem e já vou assumindo o papel do velhinho benevolente e acomodado!",
+   "carta": 139,
+   "para": "Clark Ashton Smith",
+   "data": "July 30, 1923"
+  },
+  {
+   "en": "he would confer with the local wraiths & ghouls & send a monstrous visitor to my doorstep at 3 a.m.!",
+   "pt": "ele ia conversar com os espectros e carniçais do bairro e mandar uma visita monstruosa à minha porta às três da manhã!",
+   "carta": 383,
+   "para": "Clark Ashton Smith",
+   "data": "December 3, 1929"
+  },
+  {
+   "en": "Verily, a fitting gift from a youthful ghoul to one of the hoary elders of the necropolitan clan!",
+   "pt": "Em verdade, presente digno de um jovem carniçal a um dos anciãos encanecidos do clã da necrópole!",
+   "carta": 930,
+   "para": "James F. Morton",
+   "data": "March, 1937"
+  },
+  {
+   "en": "To Hades with everything!",
+   "pt": "Ao Hades com tudo isso!",
+   "carta": 184,
+   "para": "Lillian D. Clark",
+   "data": "May 25, 1925"
+  },
+  {
+   "en": "I go as far as my peanut brain allows!",
+   "pt": "vou até onde meu cérebro de amendoim permite!",
+   "carta": 846,
+   "para": "James F. Morton",
+   "data": "May 9, 1936"
+  },
+  {
+   "en": "your Grandpa is getting a real library at last!",
+   "pt": "o vovô está finalmente formando uma biblioteca de verdade!",
+   "carta": 430,
+   "para": "Frank Belknap Long",
+   "data": "October 17, 1930"
+  }
+ ]
+}

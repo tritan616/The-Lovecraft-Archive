@@ -11,6 +11,7 @@ A local literary and historical archive of H. P. Lovecraft's works and letters, 
 | `database/media/` | Images referenced by the database |
 | `docs/letters_inventory.md` | Letters by number, with recipient, date and location in the source book |
 | `docs/inventory_by_recipient.md` | The same letters grouped by recipient |
+| `Lovecraft_live/` | A terminal chat with an AI Lovecraft that answers from the archive |
 
 The source books and the import scripts are not included in this repository.
 
@@ -72,6 +73,69 @@ JOIN letter_recipients r ON r.person_id = p.id
 JOIN letters l ON l.id = r.letter_id
 WHERE p.name = 'Clark Ashton Smith';
 ```
+
+## Lovecraft Live
+
+`Lovecraft_live/` is a chat in the terminal. An AI model answers as Lovecraft, using texts it finds in the database.
+
+For each question, the program:
+
+1. turns the question into search words;
+2. searches titles, subjects, summaries, tags, people and full text;
+3. picks at most three texts that answer it, plus up to two short memories from the letters when they fit the conversation;
+4. writes the answer and lists the letters and works it cites.
+
+It can also recite one of his poems (with the original text from the database) or retell one of his stories, and it remembers the people it talks to. The menus are in Portuguese; answers come in the language of the question.
+
+### Setup
+
+You need Python 3, the `openai` package and an API key for a service compatible with the OpenAI API.
+
+```
+python -m pip install openai
+```
+
+Create the file `privado/scripts/.env` (it is ignored by git):
+
+```
+OPENAI_BASE_URL=address of the service
+OPENAI_MODEL=name of the model
+OPENAI_API_KEY=your key
+```
+
+An optional `LOVECRAFT_MODEL` line sets a different model for this program only.
+
+### Use
+
+```
+python Lovecraft_live/lovecraft.py
+python Lovecraft_live/lovecraft.py "What did you think of Poe?"
+```
+
+| Command | What it does |
+| --- | --- |
+| `/textos` | Shows the original passages behind the last answer |
+| `/novo` | Starts a new conversation |
+| `/memoria` | Shows what he remembers about you |
+| `/esquecer` | Deletes what he remembers about you |
+| `/modelo` | Switches between two models |
+| `/sair` | Quits |
+
+### Files
+
+| File | Contents |
+| --- | --- |
+| `lovecraft.py` | The program |
+| `memoria.py` | The memory of the people he talks to |
+| `persona.md` | Who he is and how he speaks |
+| `termos.json` | His favourite words, oaths, nicknames and jokes, taken from the archive |
+
+### Good to know
+
+- **The answers are not quotations.** They are written by an AI, which can still make mistakes or invent details. Use `/textos` to check the source.
+- **Privacy:** your questions, and what he remembers about you, are sent to the AI service. The memory and his past answers are saved only on your computer, in `privado/`.
+- **Historical views:** Lovecraft held racist and antisemitic opinions. If asked, the program reports them as a historical record, with a notice, and does not endorse them.
+- The database is opened read-only.
 
 ## About the data
 
