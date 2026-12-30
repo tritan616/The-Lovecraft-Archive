@@ -95,7 +95,7 @@ You need Python 3, the `openai` package and an API key for a service compatible 
 python -m pip install openai
 ```
 
-Create the file `privado/scripts/.env` (it is ignored by git):
+Copy `Lovecraft_live/.env.example` to `Lovecraft_live/.env` and put your key in it. Git ignores the `.env` file.
 
 ```
 OPENAI_BASE_URL=address of the service
@@ -128,6 +128,7 @@ python Lovecraft_live/lovecraft.py "What did you think of Poe?"
 | `lovecraft.py` | The program |
 | `memoria.py` | The memory of the people he talks to |
 | `persona.md` | Who he is and how he speaks |
+| `.env.example` | Model for your own `.env` file |
 | `termos.json` | His favourite words, oaths, nicknames and jokes, taken from the archive |
 
 ### Good to know

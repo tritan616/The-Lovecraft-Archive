@@ -45,6 +45,7 @@ class Memory:
     def save(self):
         draft = self.path.with_suffix(".tmp")
         try:
+            draft.parent.mkdir(parents=True, exist_ok=True)
             draft.write_text(json.dumps({"pessoas": self.people}, ensure_ascii=False, indent=1) + "\n", "utf-8")
             os.replace(draft, self.path)
         except OSError as error:

@@ -10,7 +10,8 @@ Cada pergunta passa por quatro passos:
   3. a IA escolhe, desses 12, no maximo 3 que respondem a pergunta;
   4. a IA responde como Lovecraft usando so os trechos desses textos.
 
-A chave e o modelo vem de privado/scripts/.env. Para usar outro modelo so aqui,
+A chave e o modelo vem de privado/scripts/.env ou de Lovecraft_live/.env
+(modelo em .env.example). Para usar outro modelo so aqui,
 acrescente la uma linha LOVECRAFT_MODEL=nome-do-modelo.
 O banco e aberto somente para leitura. O jeito de falar esta em persona.md;
 as palavras, juramentos e brincadeiras dele, em termos.json.
@@ -37,6 +38,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DB = ROOT / "database" / "lovecraft.db"
 ENV = ROOT / "privado" / "scripts" / ".env"
+if not ENV.exists():  # quem baixou do GitHub nao tem a pasta privado
+    ENV = HERE / ".env"
 PERSONA = HERE / "persona.md"
 TERMS = HERE / "termos.json"
 PEOPLE = ROOT / "privado" / "lovecraft_memoria.json"  # o que ele sabe das pessoas; fica fora do GitHub
@@ -314,7 +317,7 @@ def load_settings():
     settings = {n: os.environ.get(n) or settings.get(n) for n in names + ("LOVECRAFT_MODEL",)}
     missing = [n for n in names if not settings[n]]
     if missing:
-        sys.exit(f"Falta {', '.join(missing)} em {ENV}")
+        sys.exit(f"Falta {', '.join(missing)} em {ENV}\nCopie {HERE / '.env.example'} para .env e preencha.")
     return settings
 
 
@@ -563,6 +566,7 @@ class Lovecraft:
         """Guarda so as respostas dele, nunca as perguntas."""
         self.said = self.said[-KEEP_SAID:]
         try:
+            SAID.parent.mkdir(exist_ok=True)
             SAID.write_text(json.dumps({"respostas": self.said, "textos": self.lately, "lembrancas": self.told},
                                        ensure_ascii=False, indent=1), "utf-8")
         except OSError:

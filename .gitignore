@@ -4,6 +4,7 @@
 # Seguranca extra: mesmo fora de privado/, estes nunca sobem
 .env
 .env.*
+!.env.example
 *.epub
 *.EPUB
 *.pdf
