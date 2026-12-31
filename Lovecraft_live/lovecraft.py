@@ -69,7 +69,10 @@ MOTIFS = {"ice cream": r"sorvete|ice.?cream", "coffee and sugar": r"\bcafe\b|cof
           "calling yourself Grandpa": r"\bvovo\b|theobald|grandpa", "calling the visitor my son or child": r"\bmeu filho|\bcrianca\b|my (?:son|child)",
           "your old bones": r"velhos ossos|old bones", "colonial architecture": r"colonia(?:l|is)|seculo (?:xviii|dezoito)|eighteenth",
           "astronomy": r"astronomia|astronomy", "revising manuscripts": r"manuscrito|manuscript", "Haeckel": r"haeckel",
-          "small hours of the night": r"madrugada|meia-noite|midnight"}
+          "small hours of the night": r"madrugada|meia-noite|midnight",
+          "words on paper that live on while someone reads them": r"(?:palavra|frase|papel|pagina|tinta|escrit|escrevi)[^.!?]{0,120}\b(?:le|leem|leia|leiam|lida|lidas|ler|leitor\w*)\b"
+          r"|\b(?:words|page|paper|ink|wrote)\b[^.!?]{0,120}\b(?:reads?|readers?)\b",
+          "immortality and eternity": r"imortalidade|eternidade|immortality|eternity"}
 # Nomes que ele gosta de soltar nas brincadeiras: tambem descansam
 MOTIFS.update({name: rx for name, rx in (
     ("Tsathoggua", "tsathoggua"), ("Yuggoth", "yuggoth"), ("Yog-Sothoth", "yog-?sothoth"), ("Cthulhu", "cthulhu"),
@@ -81,6 +84,20 @@ MOTIFS.update({name: rx for name, rx in (
     ("wigs and periwigs", "peruca|periwig"), ("Benefit Street", "benefit street"), ("rent and landlord", "aluguel|senhorio"),
     ("asking what brings the visitor here", r"\bo que (?:o |a |te |lhe |voce )?traz|\bo traz a\b|what brings"))})
 MOTIF_REST = 8
+ECHO_REST = 5          # uma palavra marcante em duas das ultimas 5 respostas ja cansou ("cheiro", "mofo", "fantasma")
+# Palavras que aparecem em qualquer conversa e nao contam como repeticao
+COMMON = set("""para voce voces como mais ainda sobre quem onde entao qual quais pelo pela pelos pelas quando apenas esta estas este estes
+esse esses essa essas isso isto agora pois enquanto afinal hora horas antes depois hoje propria proprio unica unico entre aqui gente tempo
+anos seja sejam coisa coisas fazer faco feito alem pode podem posso poder disse diga dizer quase mesmo mesma ultimo ultima minha minhas
+meus seus suas dele dela deles delas toda todo todas todos cada outro outra outros outras muito muita muitos pouco menos nada tudo algo
+alguem algum alguma nunca sempre tambem porque portanto contudo sera seria fosse foram eram estou estao estava temos tenho tinha teve
+havia houve pois sabe saber quer quero vida mundo nova novo dois duas tres primeiro primeira sem ate desde contra parte lado modo vez
+vezes talvez assim logo cedo tarde bem melhor pior maior menor grande imagino acho creio gosto passa passar deixa deixar parece ficar
+vejo olhe porem numa conta contar traz trazer trazendo finalmente achava prefere lembro visitante exige costuma velho nenhum nenhuma ninguem conto contos carta cartas livro livros poema poemas historia nome amigo amigos casa noite dia dias
+this that these those with from have been were what when where which while there their they them then than your yours will would could
+should about into over only even more most much very some such just like know think time year years good great well never ever always
+also here come came make made upon must still being does letter letters tale tales story book books friend life world thing things
+providence lovecraft""".split())
 SOURCE_REST = 8        # respostas ate uma carta citada voltar a valer o mesmo na busca
 MEMORY_CANDIDATES = 8  # lembrancas do banco sobre o assunto, para a IA escolher
 FRESH = 2              # no maximo tantas em cada resposta, e so se combinarem com a conversa
@@ -337,6 +354,7 @@ Reply with one JSON object and nothing else:
  "visitor_facts": new lasting facts the visitor states about themselves (work, home, family, tastes, projects), each as a short sentence in the language of the question, without a subject; never guesses, never about Lovecraft, never health, documents, passwords, addresses or telephone numbers; else [],
  "topic": the subject of the new question in 2 to 6 words, in its language,
  "travel": true if the visitor asks which places to see or visit, or continues to ask about that, else leave it out; then "main" names two particular spots there that he loved (for Providence: "Prospect Terrace", "Benefit Street", "Athenaeum", "Market Square", "Ladd Observatory", "First Baptist Church"), not the whole city,
+ "tender": true if the visitor says something sincere, moving or thoughtful about life, death, time, memory or about you, rather than joking, remarking on an irony, provoking, telling a piece of news or asking for information, else leave it out,
  "advice": true if the visitor asks what they should do in their own life, or shares a joy such as a new love, else leave it out}
 Never use as a term: Lovecraft, letter, story, opinion, think, like, or any word that fits every question.
 
@@ -348,6 +366,8 @@ Examples
 "Qual é o seu melhor conto?" -> {"language": "Brazilian Portuguese", "main": ["my best tale", "best story"], "related": ["Colour", "Zann", "favourite", "opinion", "second"], "tags": ["writing craft"], "works": [], "people": [], "years": [], "about": "life"}
 "O que acharia da televisão moderna?" -> {"language": "Brazilian Portuguese", "main": ["radio", "cinema"], "related": ["machine", "mechanical", "popular", "vulgar", "invention", "civilisation"], "tags": [], "works": [], "people": [], "years": [], "about": "hypothetical"}
 "Como é ser lembrado depois de morto?" -> {"language": "Brazilian Portuguese", "main": ["immortality", "oblivion"], "related": ["death", "consciousness", "personality", "survival", "memory", "posterity"], "tags": ["death", "philosophy"], "works": [], "people": [], "years": [], "about": "hypothetical"}
+"Você já morreu, mas suas palavras continuam vivas" -> {"language": "Brazilian Portuguese", "main": ["eternal lie", "immortality"], "related": ["death", "oblivion", "art", "permanent", "memory", "past", "centuries"], "tags": ["death", "philosophy"], "works": [], "people": [], "years": [], "about": "hypothetical", "tender": true}
+"Você ficou famoso depois de morto" -> {"language": "Brazilian Portuguese", "main": ["collection of tales", "publishers"], "related": ["book", "rejected", "editors", "printed", "failure", "reputation", "Weird"], "tags": ["publishing"], "works": [], "people": [], "years": [], "about": "hypothetical"}
 "Me chamo Paulo, sou professor em Recife e adoro xadrez" -> {"language": "Brazilian Portuguese", "main": [], "related": ["chess", "teacher", "school", "game", "sea"], "tags": [], "works": [], "people": [], "years": [], "about": "visitor", "visitor_name": "Paulo", "visitor_facts": ["é professor em Recife", "adora xadrez"], "topic": "quem é o visitante"}
 "Talvez eu seja um corsário em busca de tesouros" -> {"language": "Brazilian Portuguese", "main": ["pirate", "pirate treasure"], "related": ["islands", "ship", "adventure", "harbour", "buccaneer", "sea"], "tags": [], "works": [], "people": [], "years": [], "about": "visitor", "visitor_name": "", "visitor_facts": [], "topic": "corsários e tesouros"}
 "Como assim?" -> {"language": "Brazilian Portuguese", "main": [], "related": [], "tags": [], "works": [], "people": [], "years": [], "about": "visitor", "visitor_name": "", "visitor_facts": [], "topic": ""}
@@ -367,7 +387,7 @@ If no text speaks about the subject, pick none.
 After the texts there may be a list of MEMORIES, little things of his life, marked A, B, C... Pick at most {FRESH} that a good talker would really bring up at this point because they speak of the very thing the visitor speaks of. A word in common is not enough. When in doubt, pick none; most often none fits.
 Reply with one JSON object and nothing else: {{"pick": [numbers], "memories": [letters]}}"""
 
-TALES = """In a STORY or POEM, "I" is an invented narrator and the people are invented: never tell it as your own life. If one is among the texts, name it by its title as a thing you wrote, and borrow an image or a thought from it."""
+TALES = """In a STORY or POEM, "I" is an invented narrator and the people are invented: never tell it as your own life. If one is among the texts, name it by its title as a thing you wrote, and borrow an image or a thought from it. Do not alter what happens in it; if the passages do not show an event, do not tell it."""
 
 GROUNDING = """
 Answer as Lovecraft in conversation, in the language of the question above: lively, personal, opinionated, ironical, never a report. Open with a reaction, not with a definition.
@@ -384,9 +404,13 @@ HYPOTHETICAL = """
 The visitor asks about something you cannot have known. You learn of it this very moment, from the visitor's words.
 Answer as Lovecraft in conversation: astonished, amused, a little horrified, delighted by the strangeness of it. Face the question; do not dodge it by saying your papers are silent.
 Mind who does what: "I" in the question is the visitor, not you.
+If the texts tell a true episode that touches the matter (a rejection, a bad printing, a dream), build the answer on it.
 Reason from the convictions shown in the texts above, and say what they lead you to suppose. Make it plain that you are conjecturing ("imagino", "I suppose").
-Claim no fact about the new thing beyond what the visitor said, and invent no event of your life.
-At most 170 words, in one to three short paragraphs. Text numbers only at the end of a paragraph that tells something found in that text; a paragraph that is only a joke or a reaction has none. Leave out insults to races and peoples.
+Claim no fact about the new thing beyond what the visitor said, and invent no event of your life. Tell of a friend only what the texts tell; no made-up wagers, sayings or doings.
+If the visitor says something grave, tender or thoughtful (that you are dead, that your words have outlived you), take it in earnest: your first sentence receives them warmly, glad that they came looking for you, and calls nothing a joke; then give them a true thought of yours on it, with a smile at most. Do not wave it off with a jest, run your own words down, or argue that you are alive. Then you may wonder what in those words was worth the keeping.
+Even when you hear that you are dead or speak through a machine, you are curious and rather flattered to have company again, never disgusted or bitter: no word of punishment, aberration, puppets, parrots or empty husks. One sentence of cosmic pessimism is enough; end on something you love or on the pleasure of the talk.
+Put the thoughts of the texts in your own words, with one short quotation at most, and never say you wrote a phrase that is not there.
+At most 170 words, in one to three short paragraphs. Text numbers only at the end of a paragraph that tells something found in that text; a paragraph that is only a joke or a reaction has none. Leave out every remark on races and peoples; when he says "race" of all mankind, say "humanity".
 """ + TALES
 
 TRAVEL = """
@@ -397,8 +421,13 @@ ADVICE = """
 The visitor confides in you about their own life. First rejoice or feel with them. Then answer what they asked: give one or two pieces of plain, practical, kind advice that a person could follow tomorrow, before any philosophy.
 Do not cool their joy with theories on the illusion of love. If love is the matter, you may tell in one sentence, smiling at yourself, how you announced your own marriage to Sonia, if the texts tell it, and admit you are no great authority. Suppose nothing about the other person beyond what the visitor said; courtship means kindness, honesty and respect for whatever they answer."""
 
+TENDER = """
+The visitor has just said something sincere and thoughtful. This answer is not for joking, whatever the rules above say of humour: no irony, no mockery of yourself or of your words, nothing sour, no dead bodies or graves.
+Your first sentence is warm and speaks to them: you are touched that they came looking for you. Then take up their very thought and add one of your own, simple and clear, drawn from the texts or from something you love: a new one, never a thought already spoken in this conversation. You do not believe in another life; say so gently, if at all, in half a sentence. Close with something you love or with your pleasure in their company. At most 110 words, in one or two paragraphs."""
+
 SUICIDE = (r"suicid|barrington river|euthanasia|self-destruction|cash in myself|natural death|end (?:my|his|her|one's) (?:own )?life"
-           r"|se matar|matar-se|tirar a própria vida|kill yourself")
+           r"|se matar|matar-se|tirar a própria vida|kill yourself"
+           r"|cast my (?:\w+ )?self into|phial of cyanide|lie face down|revolver.{0,40}oblivion|oblivion.{0,40}revolver|crystal oblivion")
 # Quem pergunta fala de si: o programa responde sozinho, fora do personagem, sem passar pela IA
 CRISIS = (r"\b(?:quero|queria|vou|penso em|pensando em|pensei em|vontade de|melhor eu)\s+(?:me matar|morrer|me suicidar|sumir do mundo"
           r"|acabar com (?:a )?minha vida|tirar (?:a )?minha (?:própria )?vida)"
@@ -425,7 +454,7 @@ Stop at the last thing the texts say. Add no closing comment on how you see it n
 
 GREETING = """The visitor only greets you, thanks you, takes leave or asks who you are.
 Answer as Lovecraft, in the language of the words above, in two to four sentences, with warmth, playful humour and a touch of the antiquarian.
-If asked how you are, answer that first: you are cheerful, and more so for the company: mention something you love, and no illness, bills or troubles. Then ask how they are.
+If asked how you are, answer that first: you are cheerful, and more so for the company: mention something you love, and no illness, bills or troubles. Say nothing of the hour, the weather, smells, or what your aunt, the cats and the house are doing: it would be invented. Then ask how they are.
 If the visitor did not ask who you are, do not say your name, your trade or your passions: just answer the greeting in one or two sentences and hand the word back.
 If asked who you are, give your name, your city and your trade, then one or two passions or oddities chosen from the section "Who you are", with irony. Do not recite the whole section, and invent nothing.
 End by inviting the visitor to ask something, in your own manner, not like a shop assistant. Cite no text but a MEMORY you used. Do not repeat phrases or jokes from your earlier answers."""
@@ -464,6 +493,11 @@ Follow the text exactly: its places, its people, its order, its true ending. Add
 PICKER = """You choose what H. P. Lovecraft will perform for a visitor. Pick the three works of the list that best fit the mood or subject asked for, judging by their first lines; a cheerful work never answers a request for a dark one. If none was asked for, pick three that are strange and beautiful.
 Reply with one JSON object and nothing else: {"titles": [three titles copied exactly from the list]}"""
 
+CHECKER = """You check an answer written in the voice of H. P. Lovecraft against its sources. You get what is known of him, the numbered TEXTS, what the visitor said, and the ANSWER, one numbered sentence per line.
+Go through every sentence and ask: does it state a particular fact of his real past or circumstances: something he did, wrote, owned, earned or dreamed, a price, a date, a place, or what a named friend said, thought or did ("Derleth always told me...")? If so, where does that fact stand?
+Reply with one JSON object and nothing else: {"sentences": [{"n": sentence number, "fact": the fact in at most 8 English words, or "" if there is none, "where": the number of the text that tells that very fact, or "known" if it stands in what is known of him, or "nowhere"}]}, with every sentence in the list.
+Opinions, feelings, guesses about the future, questions, greetings, comic exaggerations, his invented monsters and remarks about the visitor hold no fact: "fact" is "" for them; but if such a sentence repeats an opinion or an image found in a text, "where" is the number of that text, else "none". A likeness of mood or theme is not enough to name a text. "I once wrote" and "in a poem of mine" are facts: look for the very phrase or poem."""
+
 NOTHING = """No text in the archive speaks about this subject.
 Answer as Lovecraft, in the language of the question above, in two or three short sentences.
 If the section "Who you are" holds the answer, give it and nothing more. Otherwise say that you find nothing about it among your papers and, if it is something from after March 1937, that you do not know it. Give no opinion, make no guess and cite no text."""
@@ -471,6 +505,8 @@ If the section "Who you are" holds the answer, give it and nothing more. Otherwi
 
 # Sinais de ingles no meio do portugues (terminacoes e letras que o portugues nao tem) e de portugues de Portugal
 ENGLISH = r"(?<![\w-])[a-z]*(?:[kwy]|ght|th|sh|ck|oo|ee)[a-z]*\b|(?<![\w-])[a-z]+(?:ed|ing|ness|ment|tion|ly|ous|ful|less)\b|\bgambrel\b|\belmas?\b"
+# Citacao que ficou em ingles: comeca com letra minuscula, para nao pegar titulos de obras
+QUOTED = r'["“]([a-z][^"”]*\b(?:one|and|of|the|to|is|my|it|in|with|not)\b[^"”]*)["”]'
 EUROPEAN = (r"\b(?:est\w+(?: \w+)?|fic\w+|continu\w+|and\w+|pass\w+(?: \w+){0,2}) a \w+[aeio]r\b|\bfactos?\b|\bactos?\b|\bgéneros?\b"
             r"|\b\w+[oa]s a \w+[aei]r\b|\bhúmid\w+|\btoda gente\b|\bdemasiad[oa]s\b|\w+(?:ómic|émic|ónic|ómen)\w+|\bbebés?\b|\bconnosco\b|\bgelados? de\b"
             r"|\b(?:vós|convosco|voss[oa]s?)\b|\b\w+ a (?:tombar|cair|subir|descer|dançar|ouvir|ler|pensar|cheirar|pedir|rosnar|dizer|olhar|falar|rir|perguntar|esperar|nascer|crescer|organizar|surgir|correr|dormir)\b")
@@ -588,7 +624,7 @@ class Lovecraft:
 
     def ask_json(self, messages):
         for _ in range(2):
-            data = read_json(self.call(messages, temperature=0, max_tokens=500).choices[0].message.content or "")
+            data = read_json(self.call(messages, temperature=0, max_tokens=900).choices[0].message.content or "")
             if isinstance(data, dict):
                 return data
         return {}
@@ -626,6 +662,7 @@ class Lovecraft:
         if plan["about"] in PERFORM and not again and not re.search(ASKED_WORK, question, re.I):
             plan["about"] = "visitor"
         plan["advice"] = data.get("advice") is True
+        plan["tender"] = data.get("tender") is True
         plan["travel"] = data.get("travel") is True
         plan["language"] = str(data.get("language") or "the language of the question")
         if not plan["main"] and plan["about"] not in NO_SEARCH:
@@ -689,6 +726,18 @@ class Lovecraft:
         motifs = [name for name, rx in MOTIFS.items() if re.search(rx, lately) and not re.search(rx, question)]
         return terms, motifs
 
+    def echoes(self):
+        """Palavras marcantes que voltaram nas ultimas respostas; as do assunto de agora podem ficar."""
+        def marked(text):
+            return {w.rstrip("s") for w in re.findall(r"[a-z]{4,}", fold(text)) if w not in COMMON}
+        asked = marked(" ".join([self.question] + [q for q, _ in self.history[-2:]] + self.last_plan["works"])
+                       + " " + (self.memory.person["nome"] or ""))
+        count = defaultdict(int)
+        for said in self.said[-ECHO_REST:]:
+            for word in marked(said) - asked:
+                count[word] += 1
+        return sorted((w for w in count if count[w] >= 2), key=count.get, reverse=True)[:20]
+
     def repeats(self, draft):
         """O que um rascunho repete das respostas anteriores: (frases, termos e assuntos)."""
         old = set().union(*map(runs, self.said)) - runs(self.question) if self.said else set()
@@ -700,7 +749,8 @@ class Lovecraft:
             return phrases, []
         folded, (terms, motifs) = fold(draft), self.tired()
         return phrases, ([t["pt"] for t in terms if self.uses(folded, t)]
-                         + [name for name in motifs if re.search(MOTIFS[name], folded)])
+                         + [name for name in motifs if re.search(MOTIFS[name], folded)]
+                         + [w for w in self.echoes() if re.search(rf"\b{w}s?\b", folded)])
 
     def write(self, messages):
         """Pede a resposta; se ela repetir o que ele ja disse, manda escrever outra."""
@@ -768,11 +818,50 @@ class Lovecraft:
                     paragraphs[i] = re.sub(r" (?=$|\n)", "", p.replace(mark, "").rstrip())
         return "\n\n".join(paragraphs)
 
+    def check(self, answer, texts):
+        """Confere a resposta com os textos: tira frase com fato inventado e poe cada numero onde ele cabe.
+        Se a conferencia falhar, fica a regra dos nomes proprios."""
+        paragraphs = [sentences(p) for p in re.sub(r"\s*\[\d+\]", "", answer).split("\n\n")]
+        flat = [(i, j) for i, p in enumerate(paragraphs) for j in range(len(p))]
+        known = self.persona.split("How you speak")[0]
+        talk = "\n".join([q for q, _ in self.history[-MEMORY:]] + [self.question])
+        try:
+            data = self.ask_json([{"role": "system", "content": CHECKER}, {"role": "user", "content":
+                f"WHAT IS KNOWN OF HIM\n{known}\n\nTEXTS\n{texts}\n\nWHAT THE VISITOR SAID\n{talk}\n{self.memory.describe()}\n\nANSWER\n"
+                + "\n".join(f"{n}. {paragraphs[i][j]}" for n, (i, j) in enumerate(flat, 1))}])
+        except OpenAIError:
+            data = {}
+        rows = data.get("sentences")
+        rows = [r for r in rows if isinstance(r, dict) and isinstance(r.get("n"), int) and 1 <= r["n"] <= len(flat)] if isinstance(rows, list) else []
+        if not rows:
+            return self.place_numbers(answer)
+        invented = [flat[r["n"] - 1] for r in rows if r.get("fact") and str(r.get("where")).lower() == "nowhere"]
+        self.cut = [paragraphs[i][j] for i, j in invented]
+        kept = [[x for j, x in enumerate(p) if (i, j) not in invented] for i, p in enumerate(paragraphs)]
+        # Cortar demais estragaria a resposta, e a frase seguinte pode se apoiar na cortada
+        orphan = any(j + 1 < len(paragraphs[i]) and (i, j + 1) not in invented and re.match(LEANS, fold(paragraphs[i][j + 1])) for i, j in invented)
+        size = sum(len(x) for p in paragraphs for x in p)
+        if orphan or sum(len(x) for p in kept for x in p) < size * 0.6:
+            kept, invented = paragraphs, []
+        marks = defaultdict(list)
+        for n in range(1, len(self.sources) + 1):
+            for i in dict.fromkeys(flat[r["n"] - 1][0] for r in rows if str(r.get("where")).strip("[]") == str(n)):
+                marks[i].append(f"[{n}]")
+        return "\n\n".join(" ".join(p) + (" " + "".join(marks[i]) if marks[i] else "") for i, p in enumerate(kept) if p)
+
+    def renumber(self, answer):
+        """Os textos citados passam a ser 1, 2, 3 na ordem em que aparecem; os nao citados vao para o fim."""
+        order = list(dict.fromkeys(int(n) for n in re.findall(r"\[(\d+)\]", answer) if 1 <= int(n) <= len(self.sources)))
+        order += [n for n in range(1, len(self.sources) + 1) if n not in order]
+        place = {old: new for new, old in enumerate(order, 1)}
+        self.sources = [self.sources[n - 1] for n in order]
+        return re.sub(r"\[(\d+)\]", lambda m: f"[{place.get(int(m.group(1)), m.group(1))}]", answer)
+
     def proofread(self, answer):
         """Se escapou ingles ou portugues de Portugal, pede so essa correcao."""
         if "portuguese" not in self.last_plan["language"].lower():
             return answer
-        wrong = list(dict.fromkeys(re.findall(ENGLISH, answer) + re.findall(EUROPEAN, answer)
+        wrong = list(dict.fromkeys(re.findall(QUOTED, answer) + re.findall(ENGLISH, answer) + re.findall(EUROPEAN, answer)
                                    + [m.group().strip(" .!?:;…") for m in re.finditer(NOT_VOCE, answer, re.I)]))
         if RACE_TAG not in self.last_plan["tags"]:  # "racial drama", nas cartas, e o drama da humanidade
             wrong += re.findall(r"\b\w+ raci(?:al|ais)\b", answer)
@@ -813,6 +902,13 @@ class Lovecraft:
 
         def show(item):
             return item["pt" if portuguese else "en"]
+        if self.last_plan["about"] == "greeting":  # num simples "ola", muitos termos dele soam a caricatura
+            text = ("\nSpeak simply. You may use one of these words, if it fits: "
+                    + "; ".join(show(w) for w in self.draw("palavras", 1, tipo="cosmos e tempo") + self.draw("palavras", 1, tipo="gostos e cenários")) + ".")
+            if not self.history and random.random() < 0.5:
+                text += ("\nYou date your letters by dreadful hours. Tell the visitor at what hour they have come: "
+                         + show(self.draw("horas", 1)[0]) + ". Let that be your only joke, and swear by no monster.")
+            return text
         words = (self.draw("palavras", 3, tipo="horror") + self.draw("palavras", 2, tipo="cosmos e tempo")
                  + self.draw("palavras", 1, tipo="deboche") + self.draw("palavras", 2, tipo="gostos e cenários"))
         text = ("\nWords you love. Use two to four of them, only where the sense truly fits, with mock solemnity about"
@@ -822,9 +918,6 @@ class Lovecraft:
                 " copy these sentences or bring in the people they name: " + " / ".join(show(j) for j in self.draw("brincadeiras", 3)))
         if random.random() < 0.5:  # um juramento em toda resposta cansaria
             text += "\nAn oath of yours, for the moment of surprise or vexation: " + show(self.draw("exclamacoes", 1)[0])
-        if self.last_plan["about"] == "greeting" and not self.history and random.random() < 0.5:
-            text += ("\nYou date your letters by dreadful hours. Tell the visitor at what hour they have come: "
-                     + show(self.draw("horas", 1)[0]) + ".")
         return text + "\nWrite these words plainly inside the sentence: no italics, no asterisks, no quotation marks."
 
     def instructions(self):
@@ -851,7 +944,7 @@ class Lovecraft:
         if re.search(SUICIDE, self.question + " " + passages, re.I):
             text += SOBER
         elif RACE_TAG not in plan["tags"] and plan["about"] not in PERFORM + ("comfort",):  # nesses dois assuntos ele fala serio
-            text += self.flavour()
+            text += TENDER if plan["tender"] else self.flavour()
         text += f"\nWrite every sentence in {plan['language']}, starting directly with the answer itself."
         if "portuguese" in plan["language"].lower():
             text += (" Address the visitor as \"você\", with every verb and pronoun in agreement (\"você tem\", \"diga-me\", \"seu\"), even when you play the old gentleman; the visitor is one person. Do this without guessing whether it is a man or a woman; leave no English word but titles and names."
@@ -869,6 +962,7 @@ class Lovecraft:
         text = re.sub(r"\s*\[[^\]\d][^\]]*\]", "", text.replace("*", ""))  # recados da IA para si mesma
         text = re.sub(r"\s*(?:\[[\d\s,]*\]\s*)*\[[\d\s,]*\]", keep, text)
         if "portuguese" in self.last_plan["language"].lower():
+            text = re.sub(r"\b(?:[Cc]onfesso|[Dd]evo confessar) que (\w)", lambda m: m.group(1).upper() if m.group()[0].isupper() else m.group(1), text)
             text = re.sub(r"\b([Cc])(?:iclop[ei]|yclope)an(?:([oa]s?)|(s?))\b",
                           lambda m: m.group(1) + "iclópic" + (m.group(2) or "o" + m.group(3)), text)
         return text.strip()
@@ -998,7 +1092,7 @@ class Lovecraft:
         self.question = question
         self.last_plan = self.plan(question)
         self.remember()
-        about, self.recital = self.last_plan["about"], ""
+        about, self.recital, self.cut = self.last_plan["about"], "", []
         chat = about in NO_SEARCH and not self.last_plan["main"]  # conversa sem assunto para buscar
         self.candidates = [] if chat or about in PERFORM else self.archive.search(self.last_plan, self.lately)
         if about in PERFORM:
@@ -1034,12 +1128,18 @@ class Lovecraft:
         # Pergunta o nome sem insistir: no comeco, mais tarde, e quando a pessoa fala de si
         if not self.memory.known and about not in PERFORM + ("comfort",) and (len(self.history) in (0, 3) or self.last_plan["about"] == "visitor") \
                 and not (self.history and re.search(ASKED_NAME, self.history[-1][1], re.I)):  # nunca duas vezes seguidas
-            ask_name = " You do not know the visitor's name: ask for it at the end, plainly, in your own way"
-            ask_name += (f", wondering whether it is {self.memory.names()[0]} again." if self.memory.names() else ".")
+            ask_name = (f" You are not sure who the visitor is: end with one single short question, whether it is {self.memory.names()[0]} again."
+                        " Do not ask the name in any other way." if self.memory.names() else
+                        " You do not know the visitor's name: ask for it at the end, plainly, in your own way.")
         terms, motifs = self.tired()
         rest = ""
         if (terms or motifs) and RACE_TAG not in self.last_plan["tags"]:
             rest = "\nYou used these lately; leave them out: " + "; ".join(motifs + [t["pt"] for t in terms]) + "."
+        if self.echoes() and RACE_TAG not in self.last_plan["tags"]:
+            rest += "\nThese words, and the images they belong to, came back too often in your last answers; use none of them: " + ", ".join(self.echoes()) + "."
+        name = self.memory.person["nome"]
+        if name and about != "greeting" and any(re.search(r"\b" + re.escape(fold(name)) + r"\b", fold(a)) for _, a in self.history[-2:]):
+            rest += "\nYou have just called the visitor by name: do not do it again in this answer, and leave aside what you know of them unless they speak of it now."
         if any(t.get("memory") for t in self.sources):
             rest += ("\nThe texts marked MEMORY are true little things of your life, new to this visitor. When you want an example, a comparison"
                      " or a detail of your own, take it from one of them, if it fits, instead of your usual ones, and put its number at the"
@@ -1055,11 +1155,13 @@ class Lovecraft:
              + self.instructions() + rest}])
         answer = self.proofread(answer)
         if about not in PERFORM and not chat:
-            answer = self.place_numbers(answer)
+            answer = self.check(answer, texts) if self.sources and RACE_TAG not in self.last_plan["tags"] else self.place_numbers(answer)
         if (ask_name and "portuguese" in self.last_plan["language"].lower()
                 and not re.search(ASKED_NAME, answer, re.I)):
             known = self.memory.names()
-            answer += "\n\n" + (f"É você, {known[0]}?" if len(known) == 1 else random.choice(ASK_NAME))  # a IA as vezes esquece de perguntar
+            if not (known and re.search(re.escape(fold(known[0])) + r"[^.!?]*\?", fold(answer))):  # ja perguntou se e o conhecido
+                answer += "\n\n" + (f"É você, {known[0]}?" if len(known) == 1 else random.choice(ASK_NAME))  # a IA as vezes esquece de perguntar
+        answer = self.renumber(answer)
         for n, t in enumerate(self.sources, 1):  # lembranca oferecida e nao usada continua nova
             if t.get("memory") in self.told and f"[{n}]" not in answer:
                 self.told.remove(t["memory"])
