@@ -26,7 +26,193 @@ The source books and the import scripts are not included in this repository.
 | *Selected Letters V* (1934–1937) | 220 | 711–930 |
 | **Total** | **930** | |
 
-The database also holds 172 works from *Delphi Complete Works of H. P. Lovecraft (Illustrated)*: 100 stories, 55 poems, 10 essays and 7 memoirs.
+The database also holds 172 work records from *Delphi Complete Works of H. P. Lovecraft (Illustrated)*: 100 stories, 55 poems, 10 essays and 7 memoirs. The titles below are the database records, grouped by type.
+
+### Stories (100)
+
+- A Reminiscence of Dr. Samuel Johnson
+- At the Mountains of Madness
+- Azathoth
+- Beyond the Wall of Sleep
+- Celephaïs
+- Collapsing Cosmoses
+- Cool Air
+- Dagon
+- Ex Oblivione
+- Facts Concerning the Late Arthur Jermyn and His Family
+- From Beyond
+- He
+- Herbert West — Reanimator
+- Hypnos
+- Ibid
+- In the Vault
+- In the Walls of Eryx
+- Medusa’s Coil
+- Memory
+- Nyarlathotep
+- Old Bugs
+- Out of the Aeons
+- Pickman’s Model
+- Poetry and the Gods
+- Polaris
+- Sweet Ermengarde
+- The Alchemist
+- The Battle that Ended the Century
+- The Beast in the Cave
+- The Book
+- The Call of Cthulhu
+- The Case of Charles Dexter Ward
+- The Cats of Ulthar
+- The Challenge from Beyond
+- The Colour Out of Space
+- The Crawling Chaos
+- The Curse of Yig
+- The Descendant
+- The Diary of Alonzo Typer
+- The Disinterment
+- The Doom That Came to Sarnath
+- The Dream-Quest of Unknown Kadath
+- The Dreams in the Witch House
+- The Dunwich Horror
+- The Electric Executioner
+- The Evil Clergyman
+- The Festival
+- The Green Meadow
+- The Haunter of the Dark
+- The Hoard of the Wizard-Beast
+- The Horror at Martin’s Beach
+- The Horror at Red Hook
+- The Horror in the Burying-Ground
+- The Horror in the Museum
+- The Hound
+- The Last Test
+- The Little Glass Bottle
+- The Lurking Fear
+- The Man of Stone
+- The Moon-Bog
+- The Mound
+- The Music of Erich Zann
+- The Mysterious Ship
+- The Mystery of the Grave-Yard
+- The Nameless City
+- The Night Ocean
+- The Other Gods
+- The Outsider
+- The Picture in the House
+- The Quest of Iranon
+- The Rats in the Walls
+- The Secret Cave
+- The Shadow Over Innsmouth
+- The Shadow Over Innsmouth (Draft)
+- The Shadow out of Time
+- The Shunned House
+- The Silver Key
+- The Slaying of the Monster
+- The Statement of Randolph Carter
+- The Strange High House in the Mist
+- The Street
+- The Temple
+- The Terrible Old Man
+- The Thing in the Moonlight
+- The Thing on the Doorstep
+- The Tomb
+- The Transition of Juan Romero
+- The Trap
+- The Tree
+- The Tree on the Hill
+- The Unnamable
+- The Very Old Folk
+- The Whisperer in Darkness
+- The White Ship
+- Through the Gates of the Silver Key
+- Till A’ the Seas”
+- Two Black Bottles
+- Under the Pyramids
+- What the Moon Brings
+- Winged Death
+
+### Poems (55)
+
+- A Garden
+- Aletheia Phrikodes
+- An American to Mother England
+- Arcadia
+- Astrophobos
+- Christmas
+- Christmas Greetings to Annie E. P. Gamwell
+- Christmas Greetings to Eugene B. Kuntz et al
+- Christmas Greetings to Felis (Frank Belknap Long’s cat)
+- Christmas Greetings to Felis (Frank Belknap Long’s cat)
+- Christmas Greetings to Laurie A. Sawyer
+- Christmas Greetings to Rheinhart Kleiner
+- Christmas Greetings to Sonia H. Greene
+- Dead Passion’s Flame
+- Despair
+- Fact and Fancy
+- Festival
+- Fungi from Yuggoth
+- Hallowe’en in a Suburb
+- In a Sequester’d Providence Churchyard Where Once Poe Walk’d
+- Laeta; a Lament
+- Life’s Mystery
+- Lines on Gen. Robert Edward Lee
+- Nathicana
+- Nemesis
+- Ode for July Fourth, 1917
+- Ode to Selene or Diana
+- On Reading Lord Dunsany’s ‘Book of Wonder’
+- On Receiving a Picture of Swans
+- On the Ruin of Rome
+- On the Vanity of Human Ambition
+- Pacifist War Song — 1917
+- Providence
+- Psychopompos: A Tale in Rhyme
+- Revelation
+- Sunset
+- The Ancient Track
+- The Cats
+- The City
+- The Conscript
+- The House
+- The Messenger
+- The Nightmare Lake
+- The Outpost
+- The Peace Advocate
+- The Poe-et’s Nightmare
+- The Poem of Ulysses
+- The Rose of England
+- The Wood
+- To Clark Ashton Smith, Esq., upon His Phantastick Tales, Verses, Pictures, and Sculptures
+- To Edward John Moreton Drax Plunkett, Eighteenth Baron Dunsany
+- To Pan
+- To the Old Pagan Religion
+- Unda; or, The Bride of the Sea
+- Waste Paper
+
+The duplicate “Christmas Greetings to Felis” entry is two separate database records with the same title.
+
+### Essays (10)
+
+- AT THE ROOT
+- CATS AND DOGS
+- LITERARY COMPOSITION
+- METRICAL REGULARITY
+- NOTES ON WRITING WEIRD FICTION
+- SUPERNATURAL HORROR IN LITERATURE
+- Selections from “News Notes”
+- THE ALLOWABLE RHYME
+- THE DESPISED PASTORAL
+- The History of the Necronomicon
+
+### Memoirs (7)
+
+- A Confession of Unfaith
+- Autobiography of Howard Phillips Lovecraft
+- Biographical Notice
+- Commercial Blurbs
+- Some Notes on a Nonentity
+- The Brief Autobiography of an Inconsequential Scribbler
+- Within the Gates by “One Sent by Providence.”
 
 ## Tables
 
